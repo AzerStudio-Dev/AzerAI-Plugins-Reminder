@@ -48,6 +48,7 @@ class ReminderTools:
 
     def _schedule_existing_reminders(self):
         """Mövcud xatırlatmaları APScheduler ilə planlaşdır"""
+
         if not self.scheduler:
             return
             
@@ -57,6 +58,7 @@ class ReminderTools:
 
     def _schedule_reminder(self, reminder_id: str, reminder: Dict[str, Any]):
         """Tək bir xatırlatmanı planlaşdır"""
+
         if not self.scheduler:
             return
             
@@ -108,6 +110,7 @@ class ReminderTools:
 
     def _trigger_reminder_job(self, reminder_id: str, reminder: Dict[str, Any]):
         """APScheduler job-dan çağırılan xatırlatma funksiyası"""
+
         try:
             self._trigger_reminder(reminder_id, reminder)
             
@@ -134,6 +137,7 @@ class ReminderTools:
 
     def _load_reminders(self):
         """JSON faylından xatırlatmaları yüklə"""
+
         try:
             if self.reminders_file.exists():
                 with open(self.reminders_file, 'r', encoding='utf-8') as f:
@@ -149,6 +153,7 @@ class ReminderTools:
 
     def _save_reminders(self):
         """Xatırlatmaları JSON faylına saxla"""
+
         try:
             data = {
                 'reminders': self.active_reminders,
@@ -162,6 +167,7 @@ class ReminderTools:
 
     def _trigger_reminder(self, reminder_id: str, reminder: Dict[str, Any]):
         """Xatırlatmanı tətiklə və bildiriş göndər"""
+
         title = reminder.get('title', 'Xatırlatma')
         message = reminder.get('message', f'⏰ Xatırlatma: {title}')
         
@@ -203,6 +209,7 @@ class ReminderTools:
 
     def update_session_reference(self, ctx: RunContext):
         """Session referansını yenilə"""
+
         if not self.session_ref:
             self.session_ref = ctx.session
             self.loop_ref = __import__('asyncio').get_running_loop()
@@ -212,6 +219,7 @@ class ReminderTools:
     @function_tool()
     async def create_daily_reminder(self, ctx: RunContext, title: str, time_str: str, message: str = ""):
         """Gündəlik xatırlatma yarat."""
+
         self.update_session_reference(ctx)
         
         reminder_id = f"reminder_{len(self.active_reminders) + 1}"
@@ -243,6 +251,7 @@ class ReminderTools:
     async def create_reminder(self, ctx: RunContext, title: str, message: str = "", 
                             datetime_str: str = "", hours: int = 0, minutes: int = 0, days: int = 0):
         """Yeni xatırlatma yarat."""
+
         self.update_session_reference(ctx)
         
         reminder_id = f"reminder_{len(self.active_reminders) + 1}"
@@ -288,6 +297,7 @@ class ReminderTools:
     @function_tool()
     async def list_reminders(self, ctx: RunContext):
         """Bütün xatırlatmaları göstər."""
+
         # Session referansını yenilə
         self.update_session_reference(ctx)
         reminders_list = []
@@ -333,6 +343,7 @@ class ReminderTools:
     @function_tool()
     async def pause_reminder(self, ctx: RunContext, title: str):
         """Xatırlatmanı dayandır."""
+
         self.update_session_reference(ctx)
         
         try:
@@ -366,6 +377,7 @@ class ReminderTools:
     @function_tool()
     async def resume_reminder(self, ctx: RunContext, title: str):
         """Xatırlatmanı davam etdir."""
+
         self.update_session_reference(ctx)
         
         resumed_reminders = []
@@ -404,6 +416,7 @@ class ReminderTools:
     @function_tool()
     async def delete_reminder(self, ctx: RunContext, title: str):
         """Xatırlatmanı sil."""
+
         self.update_session_reference(ctx)
         deleted_reminders = []
         
@@ -429,6 +442,7 @@ class ReminderTools:
 
     def __del__(self):
         """Təmizləmə əməliyyatı"""
+        
         self.running = False
         if self.scheduler:
             try:
