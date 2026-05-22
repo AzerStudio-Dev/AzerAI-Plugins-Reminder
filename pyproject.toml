@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "azerai-plugins-reminder"
-version = "5.0.1"
+version = "5.0.2"
 description = "**AzerAI Reminder Plugin** - Xatırladıcı Plugin"
 readme = "README.md"
 license = {text = "MIT"}
