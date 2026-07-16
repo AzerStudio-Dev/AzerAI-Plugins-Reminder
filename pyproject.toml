@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "azerai-plugins-reminder"
-version = "5.0.2"
+version = "5.0.3"
 description = "**AzerAI Reminder Plugin** - Xatırladıcı Plugin"
 readme = "README.md"
 license = {text = "MIT"}
@@ -29,7 +29,7 @@ classifiers = [
     "Operating System :: MacOS",
     "Operating System :: MacOS :: MacOS X",
 ]
-keywords = ["azerai", "plugins", "ai", "azerbaijani", "reminder"]
+keywords = ["azer", "azer ai", "azerai", "plugins", "ai", "azerbaijani", "reminder"]
 requires-python = ">=3.8"
 
 dependencies = [
